@@ -1,0 +1,165 @@
+/* ============================================================
+   LANGUAGE SWITCHER — SigmaBuys
+   Dropdown that appears in the page header
+   ============================================================ */
+
+#lang-switcher {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    user-select: none;
+}
+
+.lang-trigger {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 7px 12px;
+    border: 1.5px solid var(--line, #e6e1d4);
+    border-radius: 40px;
+    background: var(--paper, #f7f4ee);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink, #182420);
+    transition: border-color 0.2s, background 0.2s;
+    white-space: nowrap;
+}
+
+.lang-trigger:hover {
+    border-color: var(--forest, #1f6f4a);
+    background: #fff;
+}
+
+.lang-flag { font-size: 16px; line-height: 1; }
+.lang-label { font-size: 13px; }
+.lang-caret {
+    font-size: 10px;
+    color: var(--ink-soft, #5c6a63);
+    transition: transform 0.25s;
+}
+
+/* Open state caret */
+#lang-switcher .lang-dropdown.open ~ .lang-trigger .lang-caret,
+.lang-trigger[aria-expanded="true"] .lang-caret {
+    transform: rotate(180deg);
+}
+
+/* Dropdown list */
+.lang-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 160px;
+    background: #fff;
+    border: 1px solid var(--line, #e6e1d4);
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+    padding: 6px 0;
+    list-style: none;
+    transform: translateY(-8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.22s cubic-bezier(.4,0,.2,1), opacity 0.22s;
+    z-index: 9000;
+}
+
+[dir="rtl"] .lang-dropdown {
+    right: auto;
+    left: 0;
+}
+
+.lang-dropdown.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: all;
+}
+
+.lang-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 13.5px;
+    color: var(--ink, #182420);
+    transition: background 0.15s;
+    border-radius: 0;
+}
+
+.lang-option:hover {
+    background: #f4faf6;
+    color: var(--forest, #1f6f4a);
+}
+
+.lang-option.active {
+    color: var(--forest, #1f6f4a);
+    font-weight: 600;
+    background: #edf7f1;
+}
+
+/* ── RTL body overrides ───────────────────────────────────── */
+[dir="rtl"] body,
+[dir="rtl"] .top-header,
+[dir="rtl"] nav ul,
+[dir="rtl"] .mobile-menu ul {
+    text-align: right;
+}
+
+[dir="rtl"] .header-icons {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .search-bar {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .search-bar input {
+    border-right: 1.5px solid var(--line);
+    border-left: none;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+[dir="rtl"] .search-bar button {
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+[dir="rtl"] nav ul li a {
+    display: block;
+}
+
+[dir="rtl"] .footer-content {
+    direction: rtl;
+}
+
+[dir="rtl"] .product-card .product-info {
+    text-align: right;
+}
+
+[dir="rtl"] .cart-row,
+[dir="rtl"] .summary-row {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .form-group label {
+    display: block;
+    text-align: right;
+}
+
+[dir="rtl"] .checkout-layout {
+    direction: rtl;
+}
+
+[dir="rtl"] .payment-option {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .feature-box {
+    direction: rtl;
+}
+
+/* Ensure Stripe Elements work in RTL — their iframe is always LTR */
+[dir="rtl"] #stripe-card-element {
+    direction: ltr;
+    text-align: left;
+}

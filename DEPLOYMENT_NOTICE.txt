@@ -1,0 +1,1 @@
+Read ../DEPLOYMENT_README.txt before uploading. This folder is intended for public_html/umair/sigmabuys/ to preserve existing absolute asset and navigation paths. Never upload config.local.php with real secrets to a public repository.

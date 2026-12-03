@@ -1,0 +1,293 @@
+/* ============================================================
+   CHAT WIDGET — SigmaBuys
+   Floating support bubble, bottom-right corner
+   ============================================================ */
+
+#sb-chat-widget {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 9999;
+    font-family: 'Poppins', sans-serif;
+}
+
+[dir="rtl"] #sb-chat-widget {
+    right: auto;
+    left: 28px;
+}
+
+/* ── Bubble toggle button ─────────────────────────────────── */
+#sb-chat-bubble {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1f6f4a, #2e9160);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(31, 111, 74, 0.45);
+    transition: transform 0.3s cubic-bezier(.4,0,.2,1), box-shadow 0.3s;
+    border: none;
+    position: relative;
+    animation: sb-pulse 2.5s infinite;
+}
+
+#sb-chat-bubble:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 28px rgba(31, 111, 74, 0.55);
+}
+
+#sb-chat-bubble.open {
+    background: linear-gradient(135deg, #154d33, #1f6f4a);
+    animation: none;
+}
+
+@keyframes sb-pulse {
+    0%, 100% { box-shadow: 0 6px 20px rgba(31,111,74,.45); }
+    50%       { box-shadow: 0 6px 28px rgba(31,111,74,.75), 0 0 0 8px rgba(31,111,74,.12); }
+}
+
+/* Notification badge */
+#sb-chat-badge {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 18px;
+    height: 18px;
+    background: #e74c3c;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+}
+
+/* ── Chat panel ───────────────────────────────────────────── */
+#sb-chat-panel {
+    position: absolute;
+    bottom: 70px;
+    right: 0;
+    width: 340px;
+    max-height: 520px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: scale(0.85) translateY(20px);
+    transform-origin: bottom right;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s cubic-bezier(.4,0,.2,1), opacity 0.3s;
+}
+
+[dir="rtl"] #sb-chat-panel {
+    right: auto;
+    left: 0;
+    transform-origin: bottom left;
+}
+
+#sb-chat-panel.open {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* Panel header */
+.sb-panel-header {
+    background: linear-gradient(135deg, #1f6f4a, #2e9160);
+    color: #fff;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sb-panel-header .sb-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.sb-panel-header .sb-header-text h4 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 2px;
+}
+
+.sb-panel-header .sb-header-text p {
+    font-size: 12px;
+    opacity: 0.85;
+    margin: 0;
+}
+
+.sb-panel-header .sb-close-btn {
+    margin-left: auto;
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s;
+    flex-shrink: 0;
+}
+
+[dir="rtl"] .sb-panel-header .sb-close-btn { margin-left: 0; margin-right: auto; }
+
+.sb-panel-header .sb-close-btn:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+/* Messages area */
+.sb-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #f8faf9;
+}
+
+.sb-messages::-webkit-scrollbar { width: 4px; }
+.sb-messages::-webkit-scrollbar-thumb { background: #cde0d8; border-radius: 4px; }
+
+.sb-msg {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    animation: sb-msg-in 0.25s ease;
+}
+
+@keyframes sb-msg-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.sb-msg.bot {
+    background: #fff;
+    border: 1px solid #e6f0eb;
+    color: #182420;
+    border-bottom-left-radius: 4px;
+    align-self: flex-start;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.sb-msg.user {
+    background: linear-gradient(135deg, #1f6f4a, #2e9160);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+    align-self: flex-end;
+}
+
+[dir="rtl"] .sb-msg.bot  { border-bottom-left-radius: 14px; border-bottom-right-radius: 4px; }
+[dir="rtl"] .sb-msg.user { border-bottom-right-radius: 14px; border-bottom-left-radius: 4px; }
+
+/* Quick-reply FAQ buttons */
+.sb-quick-replies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0 16px 10px;
+    background: #f8faf9;
+}
+
+.sb-qr-btn {
+    background: #fff;
+    border: 1.5px solid #c6e0d3;
+    color: #1f6f4a;
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+}
+
+.sb-qr-btn:hover {
+    background: #1f6f4a;
+    color: #fff;
+    border-color: #1f6f4a;
+}
+
+/* Input area */
+.sb-input-area {
+    padding: 12px 14px;
+    border-top: 1px solid #e9f0ed;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    background: #fff;
+}
+
+.sb-input-area input {
+    flex: 1;
+    border: 1.5px solid #dde8e3;
+    border-radius: 20px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.2s;
+    background: #f8faf9;
+}
+
+.sb-input-area input:focus {
+    border-color: #1f6f4a;
+    background: #fff;
+}
+
+.sb-send-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #1f6f4a;
+    color: #fff;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.sb-send-btn:hover {
+    background: #154d33;
+    transform: scale(1.08);
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 420px) {
+    #sb-chat-panel {
+        width: calc(100vw - 40px);
+        right: -14px;
+    }
+    [dir="rtl"] #sb-chat-panel {
+        right: auto;
+        left: -14px;
+    }
+}

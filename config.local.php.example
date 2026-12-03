@@ -1,0 +1,32 @@
+<?php
+/**
+ * config.local.php.example
+ * ------------------------------------------------------------------
+ * Copy this file to config.local.php and fill in real values for your
+ * machine. config.local.php itself is git-ignored (see .gitignore) and
+ * must NEVER be committed or deployed inside the web-servable tree.
+ *
+ * SECURITY (C-02 remediation): in a real deployment these values
+ * should be set as actual server/OS environment variables (Apache
+ * SetEnv, an IIS application setting, a systemd EnvironmentFile, a
+ * Docker/Compose env_file, etc.) OUTSIDE the document root, not as a
+ * PHP file that ships inside it. This file exists only to make local
+ * XAMPP-style development convenient.
+ * ------------------------------------------------------------------
+ */
+putenv('DB_HOST=127.0.0.1');
+putenv('DB_PORT=3306');
+putenv('DB_NAME=ecommerce');
+putenv('DB_USER=root');      // XAMPP default
+putenv('DB_PASSWORD=');      // XAMPP default is empty
+
+// Get test keys from https://dashboard.stripe.com/test/apikeys
+// NEVER commit real/live keys to source control or paste them here
+// if this file could end up inside a deployed web root.
+putenv('STRIPE_PUBLISHABLE_KEY=pk_test_REPLACE_ME');
+putenv('STRIPE_SECRET_KEY=sk_test_REPLACE_ME');
+// From the Stripe Dashboard once you register public/webhook.php as an
+// endpoint (H-03) — leave unset until you do that.
+// putenv('STRIPE_WEBHOOK_SECRET=whsec_REPLACE_ME');
+
+// putenv('APP_ENV=development'); // defaults to 'production' if unset — see config.php

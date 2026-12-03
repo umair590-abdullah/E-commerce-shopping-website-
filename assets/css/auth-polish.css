@@ -1,0 +1,73 @@
+/* SigmaBuys authentication refresh — WCAG-conscious responsive sign-in/register UI */
+.auth-body{min-height:100vh;background:#f4f6f2;color:#182420;font-family:'Poppins',sans-serif}
+.auth-skip-link{position:fixed;top:-60px;left:16px;z-index:9999;background:#fff;color:#154d33;padding:12px 16px;border-radius:8px;font-weight:700;box-shadow:0 4px 18px #0002}
+.auth-skip-link:focus{top:12px}
+.auth-page{min-height:100vh;display:grid;grid-template-columns:minmax(340px,.92fr) 1.08fr}
+.auth-brand{position:relative;isolation:isolate;overflow:hidden;min-height:100vh;padding:clamp(28px,5vw,68px);display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(145deg,rgba(13,54,36,.96),rgba(16,42,31,.91)),url('../images/product3.jpg') center/cover no-repeat}
+.auth-brand:after{content:"";position:absolute;z-index:-1;width:440px;height:440px;right:-160px;bottom:-190px;border:1px solid #ffffff24;border-radius:50%;box-shadow:0 0 0 45px #ffffff08,0 0 0 95px #ffffff06}
+.auth-brand-logo{display:inline-flex;align-items:center;gap:12px;width:max-content;color:#fff;font-size:25px;font-weight:700;letter-spacing:-.8px}
+.auth-brand-logo>span:last-child>span{color:#b8e5c6}
+.auth-logo-mark{width:42px;height:42px;display:inline-grid;place-items:center;border-radius:13px;background:#d9f3e2;color:#145c38;font-size:19px}
+.auth-brand-copy{max-width:510px;margin:60px auto;align-self:center}
+.auth-eyebrow{display:inline-block;color:#28734c;font-size:11px;font-weight:700;letter-spacing:1.8px;margin-bottom:12px}
+.auth-brand .auth-eyebrow{color:#b8e5c6}
+.auth-brand-copy h1{font-family:'Fraunces',serif;font-size:clamp(38px,4.5vw,58px);line-height:1.08;letter-spacing:-1.4px;color:#fff;margin:0 0 18px}
+.auth-brand-copy>p{font-size:15px;line-height:1.8;color:#e0eee5;max-width:440px;margin:0}
+.auth-benefits{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:20px}
+.auth-benefits li{display:flex;align-items:center;gap:14px}
+.auth-benefits li>i{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:#ffffff18;color:#c7f1d5;font-size:17px}
+.auth-benefits strong,.auth-benefits small{display:block}
+.auth-benefits strong{font-size:14px;color:#fff}
+.auth-benefits small{font-size:12px;color:#d4e4d9;margin-top:2px}
+.auth-brand-foot{font-size:11px;color:#c5d8cc;margin:0}
+.auth-form-panel{display:flex;align-items:center;justify-content:center;padding:48px 28px;background:radial-gradient(circle at 80% 10%,#e7f2e9 0,transparent 32%),#f7f8f5}
+.auth-card{width:100%;max-width:465px;background:#fff;border:1px solid #e5ebe5;border-radius:22px;padding:clamp(26px,4vw,48px);box-shadow:0 22px 65px rgba(20,52,35,.09)}
+.auth-back-link{display:inline-flex;align-items:center;gap:9px;min-height:44px;color:#53645a;font-size:13px;font-weight:600;text-decoration:none;margin-bottom:28px}
+.auth-back-link:hover{color:#145c38}
+.auth-mobile-brand{display:none}
+.auth-card-top{margin-bottom:27px}
+.auth-card-top h1{font-family:'Fraunces',serif;color:#182c21;font-size:clamp(27px,3vw,35px);line-height:1.15;letter-spacing:-.6px;margin:0 0 10px}
+.auth-card-top p{color:#58685e;font-size:13px;line-height:1.7;margin:0}
+.auth-form{display:grid;gap:20px}
+.auth-field label{display:block;font-size:13px;font-weight:700;color:#26382d;margin-bottom:8px}
+.auth-label-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.auth-label-row a,.auth-alt a{color:#17643d;font-weight:700;text-decoration:none}
+.auth-label-row a{font-size:12px;min-height:32px;display:inline-flex;align-items:center}
+.auth-label-row a:hover,.auth-alt a:hover{text-decoration:underline;color:#104b2d}
+.auth-input-wrap{position:relative;display:flex;align-items:center}
+.auth-input-wrap>i{position:absolute;left:16px;color:#68796e;font-size:15px;pointer-events:none}
+.auth-input-wrap input{width:100%;height:54px;border:1.5px solid #cbd6cd;border-radius:11px;background:#fff;padding:0 48px 0 45px;color:#182c21;font:500 14px 'Poppins',sans-serif;transition:border-color .18s,box-shadow .18s}
+.auth-input-wrap input::placeholder{color:#77857c}
+.auth-input-wrap input:hover{border-color:#82978a}
+.auth-input-wrap input:focus{outline:3px solid #b8e5c6;outline-offset:1px;border-color:#17643d;box-shadow:0 0 0 1px #17643d}
+.auth-field small{display:block;color:#5d6c62;font-size:11px;margin-top:7px}
+.auth-password-toggle{position:absolute;right:6px;top:5px;width:44px;height:44px;border:0;border-radius:9px;background:transparent;color:#52655a;display:grid;place-items:center;font-size:15px}
+.auth-password-toggle:hover{background:#eef5ef;color:#145c38}
+.auth-submit{width:100%;min-height:52px;border:0;border-radius:11px;background:#17643d;color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;font:700 14px 'Poppins',sans-serif;cursor:pointer;box-shadow:0 8px 18px rgba(23,100,61,.18);transition:background .18s,transform .18s,box-shadow .18s}
+.auth-submit:hover{background:#104b2d;transform:translateY(-1px);box-shadow:0 11px 22px rgba(23,100,61,.23)}
+.auth-submit:active{transform:translateY(0)}
+.auth-divider{display:flex;align-items:center;gap:13px;margin:26px 0 18px;color:#68776d;font-size:10px;font-weight:700;letter-spacing:1.4px}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;background:#e2e9e3;flex:1}
+.auth-alt{text-align:center;color:#58685e;font-size:13px;margin:0}
+.auth-secure-note{display:flex;justify-content:center;align-items:center;gap:7px;color:#65746a;font-size:10px;margin:24px 0 0}
+.auth-secure-note i{color:#17643d}
+.auth-errors,.auth-notice{display:flex;align-items:flex-start;gap:11px;padding:14px 15px;border-radius:11px;margin:0 0 20px;font-size:12px;line-height:1.6}
+.auth-errors{background:#fff2f0;border:1px solid #e7aaa3;color:#8c2119}
+.auth-errors>i{margin-top:2px;font-size:15px}
+.auth-errors strong{display:block;margin-bottom:3px;color:#7c1d16}
+.auth-errors ul{margin:0;padding-left:17px}
+.auth-notice{background:#eff8f1;border:1px solid #b9d9c1;color:#205d34}
+.auth-notice>i{margin-top:2px}
+.auth-form-panel .auth-field input:invalid:not(:placeholder-shown){border-color:#c44b42}
+.auth-body :focus-visible{outline:3px solid #d9822b;outline-offset:3px}
+/* Register page uses the same visual language without a second split panel. */
+.auth-register-page .auth-form-panel{grid-column:1/-1;min-height:100vh}
+.auth-register-page .auth-card{max-width:510px}
+.auth-register-page .auth-form{gap:15px}
+.auth-register-page .auth-field input{height:50px}
+.auth-register-page .auth-card-top{margin-bottom:22px}
+@media(max-width:900px){.auth-page{grid-template-columns:1fr}.auth-brand{display:none}.auth-form-panel{min-height:100vh;padding:28px 18px}.auth-mobile-brand{display:flex;align-items:center;gap:10px;font-weight:700;color:#154d33;font-size:20px;margin-bottom:26px}.auth-back-link{margin-bottom:20px}}
+@media(max-width:520px){.auth-form-panel{padding:16px 12px}.auth-card{padding:25px 21px;border-radius:17px}.auth-card-top h1{font-size:29px}.auth-input-wrap input{height:52px}.auth-secure-note{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.auth-body *{transition:none!important;animation:none!important}}
+.auth-optional{font-size:11px;font-weight:500;color:#64736a}
+.auth-register-alt{margin-top:24px}

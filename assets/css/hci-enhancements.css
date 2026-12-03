@@ -1,0 +1,67 @@
+
+/* SigmaBuys HCI refinements */
+
+:root {
+    scroll-behavior: smooth;
+}
+
+:focus-visible {
+    outline: 3px solid #78b88e !important;
+    outline-offset: 3px;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+    transition:
+        background-color .18s ease,
+        border-color .18s ease,
+        box-shadow .18s ease;
+}
+
+button:disabled {
+    opacity: .58;
+    cursor: not-allowed;
+}
+
+[aria-live] {
+    min-height: 1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+.customer-only-note {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #52675a;
+    background: #f2f6f2;
+    border: 1px solid #e1e9e2;
+    padding: 10px 12px;
+    border-radius: 9px;
+}
+
+.wishlist-btn.is-saved {
+    color: #b52f45;
+    background: #fff1f3;
+    border-color: #f0c8cf;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #78b88e;
+    outline-offset: 3px;
+}
